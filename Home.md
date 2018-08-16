@@ -20,5 +20,5 @@ This study aims to achieve the following:
 
 ## Methodology
 The encoder encodes the source message s into a transmitted message t, adding redundancy to the original message in some way. The channel adds noise to the transmitted message, yielding a received message r. The decoder uses the known redundancy introduced by the encoding system to infer both the original signal s and the added noise.
-###Repetition codes
-*The idea is to repeat every bit of the message a prearranged number of times, for example three times, We call this repetition code `R3'. Then we use the majority vote algorithm to decode the received vector, three bits at a time.
+### Repetition codes
+* The idea is to repeat every bit of the message a prearranged number of times, for example three times, We call this repetition code `R3'. Then we use the majority vote algorithm to decode the received vector, three bits at a time.
