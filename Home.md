@@ -34,7 +34,7 @@ Transmitting 10,000 binary sequence over the channel.
 * The received string (r) = transmitted t + noise n, was decoded using the majority vote algorithm, and the received message `s-prime` was obtained.
 * We finally computed the differences (number of bits flipped) between the source message (s) and the received message (s-prime)
 * The result confirmed that less that 3% of the bits got flipped, that is resulted in error.
-* You can check out the python implementation here: 
+* You can check out the python implementation here: [source code](bin_sys_channel.py)
 
 ### Section Two:
 Transmitting bitmap image over the channel.
