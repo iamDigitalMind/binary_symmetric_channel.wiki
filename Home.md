@@ -41,7 +41,20 @@ Transmitting bitmap image over the channel.
 * Source Message (s): Converted source image into binary string. This was done by iterating through the image pixels, representing black(0,0,0) as 0 and white(255,255,255) as 1.
 * Transmitted message (t): also obtained using repetition code. We started with R3, then R5,R7,R9 up to R27 and the output of the channel got more and more reliable in that order.
 * The received sequence(r) = transmitted t + noise n, was decoded using the majority vote algorithm, and the received image `s-prime` was obtained.
-* We computed and compared the likelihood P(s|r). And the differences in the transmitted bitmap image and the received image could be visually noticed.
-* The implementation code in python can be accessed here:
+* We computed and compared the likelihood P(s|r). And the differences in the transmitted bitmap image and the received image could also be visually noticed.
+* The implementation code in python can be accessed here: [bsc_bitmap_image.py](https://github.com/4DigitalMind/binary_symmetric_channel/blob/master/bsc_bitmap_image.py)
 
-![Source Image](bird.gif)
+## Result and Discussion
+* Section One: It was observed that the transmission of 10,000 binary sequence over the channel without repetition code resulted in 1038 bits flipped, which obeyed the error probability of f=0.1 (10%), and a repetition code of R3 reduced the error to 269 bits - equivalent to 2.69%. As the order of the repetition code increases, the error probability tends to zero.
+* Section Two: Figure F-R0 shows the source image while F-R3, F-R5, F-R7, etc. shows the result of transmitting a binary image over a binary symmetric channel using the repetition code R3, R5, R7, etc. The effect of the bits flipped is easily visualized from the quality of the image. As the repetition code increases, the system produce more reliable output.
+
+F-R0<img src="bird.gif" width="200" height="200" > F-R3<img src="bird.gif_decoded_R3_f0.1.jpg" width="200" height="200" > F-R5<img src="bird.gif_decoded_R5_f0.1.jpg" width="200" height="200" ><br> 
+F-R7<img src="bird.gif_decoded_R7_f0.1.jpg" width="200" height="200" > F-R9<img src="bird.gif_decoded_R9_f0.1.jpg" width="200" height="200" > F-R17<img src="bird.gif_decoded_R17_f0.1.jpg" width="200" height="200" >
+
+# Conclusion
+<p align="justify">The repetition code R3, R5, R7, etc. has therefore reduced the probability of error, as desired. Yet we have lost something: our rate of information transfer has fallen by a factor of the repetition, rate of R3 has fallen by three, R5 by five, and R7 by seven, in that order. So if we use a repetition code to communicate data over a telephone line, it will reduce the error frequency, but it will also reduce our communication rate. We will have to pay three or more times as much for each phone call. Similarly, we would need three or more of the original noisy gigabyte disk
+drives in order to create a one-gigabyte disk drive with pb <= 0:03.</p>
+However, we can communicate with tiny probability and at substantial rate over a BSC using other error correcting codes such as Hamming code.
+This is only a simulation program developed to study the performance of repetition codes as error correcting code over binary symmetric channel.
+# Reference
+* David J. C. MacKay, Information Theory, Inference & Learning Algorithms, Cambridge University Press, New York, NY, 2002
