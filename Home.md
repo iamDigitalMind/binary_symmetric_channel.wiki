@@ -44,3 +44,4 @@ Transmitting bitmap image over the channel.
 * We computed and compared the likelihood P(s|r). And the differences in the transmitted bitmap image and the received image could be visually noticed.
 * The implementation code in python can be accessed here:
 
+![Source Image](/bird.gif)
